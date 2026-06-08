@@ -1,0 +1,27 @@
+---
+- name: Sample playbook
+  hosts: servers
+  remote_user: mk
+  become: true
+
+  tasks:
+    - name: Print a message
+      debug:
+        msg: "Hello, Ansible!"
+
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Start and enable Apache
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Create content for index.html
+      copy:
+        content: "<h1>Welcome to Ansible again</h1>"
+        dest: /var/www/html/index.html
